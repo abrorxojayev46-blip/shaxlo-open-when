@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1d">
+<title>Shaxlo — Open When</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#100d1d;--card:#1b162b;--pink:#f3a8ce;--lav:#c8b5ff;--muted:#c4bbd4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 10%,#39234c 0,transparent 40%),radial-gradient(ellipse at 90% 80%,#342044 0,transparent 38%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff9 50%,transparent),radial-gradient(1px 1px at 70% 20%,#fff8 50%,transparent),radial-gradient(2px 2px at 85% 60%,#f3a8ceaa 50%,transparent),radial-gradient(1px 1px at 40% 80%,#c8b5ffaa 50%,transparent);background-size:230px 210px;opacity:.65}
+main{width:min(760px,92%);margin:auto;padding:54px 0 70px;position:relative}.eyebrow{text-align:center;color:var(--pink);letter-spacing:4px;text-transform:uppercase;font-size:11px}
+h1{font:600 clamp(36px,8vw,58px) 'Playfair Display',serif;text-align:center;margin:14px 0 12px;background:linear-gradient(100deg,#fff,var(--pink),var(--lav));-webkit-background-clip:text;color:transparent}
+.intro{text-align:center;color:var(--muted);line-height:1.8;max-width:550px;margin:0 auto 34px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff12,#ffffff06);border-radius:18px;padding:20px 16px;min-height:118px;color:white;text-align:left;cursor:pointer;transition:.2s;backdrop-filter:blur(8px)}
+.card:hover{transform:translateY(-3px);border-color:#f3a8ce88;background:#ffffff18}
+.emoji{font-size:24px;display:block;margin-bottom:10px}.card strong{font-size:15px;font-weight:600}.hint{display:block;color:#c4bbd4;font-size:12px;margin-top:6px}
+footer{text-align:center;color:#9d91b2;font-size:12px;margin-top:34px}
+.overlay{position:fixed;inset:0;background:#080611d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}.letter{width:min(560px,100%);max-height:86vh;overflow:auto;background:linear-gradient(145deg,#fff9f2,#f8eaf2);color:#382b3d;border-radius:20px;padding:30px 25px;box-shadow:0 25px 90px #0009;position:relative}
+.letter h2{font:600 28px 'Playfair Display',serif;color:#714c70;margin:0 34px 18px 0}.letter p{font-size:15px;line-height:1.9;white-space:pre-line}.sign{font:600 20px 'Playfair Display',serif;color:#a15f8c;margin-top:22px}
+.close{position:absolute;right:16px;top:14px;border:0;background:#ead9e6;color:#684b67;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+@media(max-width:480px){main{padding-top:40px}.grid{grid-template-columns:1fr}.card{min-height:94px;padding:16px}.letter{padding:26px 21px}.intro{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">faqat sen uchun ♡</div>
+  <h1>Open When, Shaxlo</h1>
+  <p class="intro">Ba'zi gaplarni ayni paytida aytish qiyin bo'ladi. Shuning uchun ularni shu yerga joyladim. Qaysi holatda bo'lsang, o'sha maktubni och.</p>
+  <section class="grid" id="cards"></section>
+  <footer>Masofa uzoq bo'lishi mumkin, ammo yaxshi tilaklar yetib boradi. ♡</footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+ <article class="letter"><button class="close" id="close" aria-label="Yopish">×</button><h2 id="letterTitle"></h2><div id="letterText"></div><div class="sign">— Senga atalgan samimiy so'zlar ♡</div></article>
+</div>
+<script>
+const letters = [
+["🌙","Meni sog'inganingda","Shaxlo, agar hozir meni sog'ingan bo'lsang, bilgin: bu tuyg'uni yolg'iz sen his qilayotganing yo'q. Oramizdagi masofa ba'zan juda uzoq tuyuladi. Hali yuzma-yuz ko'rishmagan bo'lsak ham, suhbatlarimiz va aytilgan oddiy gaplar ham xotiramda qoladi.\\n\\nHozir yoningda bo'lib, shunchaki holingni so'rashni istardim. Lekin hozircha qo'limdan keladigani — seni tinglashga tayyor ekanimni eslatish. O'zingni ehtiyot qil."],
+["🫧","Xafa bo'lganingda","Shaxlo, hamma narsani ichingga yutishing shart emas. Ba'zan charchash, ranjish yoki hech kim bilan gaplashging kelmasligi ham tabiiy. O'zingni doim kuchli ko'rsatishga majbur qilma.\\n\\nAgar gapirishni istasang, seni hukm qilmasdan tinglashga harakat qilaman. Agar sukut saqlashni xohlasang ham, bunga hurmat bilan qarayman. O'zingga biroz mehr ber."],
+["🌷","Xursand bo'lganingda","Bugun seni nimadir xursand qilgan bo'lsa, shu quvonching uzoq davom etishini tilayman. Kichkina yutuqlaring ham qadrlidir. O'qishing, mehnating va sabring ortida qancha harakat borligini unutma.\\n\\nQuvonchingni yashirma. Yaxshi kunlaring ko'paysin, Shaxlo. Sen bunga loyiqsan."],
+["🌌","Uxlay olmaganingda","Agar tun jimjit bo'lib, xayollaring tinchlik bermayotgan bo'lsa, hozir hamma savollarga javob topishing shart emas. Ertangi kunning tashvishlarini bugun hal qilishga urinma.\\n\\nTelefonni bir chetga qo'y, sekin nafas ol va o'zingga dam ber. Bugun qo'lingdan kelganicha harakat qilding. Endi biroz tin ol. Xayrli tun."],
+["🕯️","Yolg'iz his qilganingda","Ba'zan odamlar orasida ham o'zini yolg'iz his qilish mumkin. Bunday paytda hislaringni tushuntirishga qiynalsang, o'zingni ayblama. Hammasini birdan aytishing shart emas.\\n\\nSening fikrlaring, orzularing va ichingdagi gaplaring muhim. O'zingga vaqt ber. Ishonch asta-sekin quriladi — shoshilishing kerak emas."],
+["💌","Mendan xafa bo'lganingda","Agar biror gapim yoki harakatim seni ranjitgan bo'lsa, buni bilish men uchun muhim. Men ham xato qilishim mumkin. Lekin seni eshitishga va tushunishga harakat qilaman.\\n\\nHislaringni kichraytirmayman. Tayyor bo'lganingda nima yoqmaganini aytishing mumkin. Men bahslashish uchun emas, tushunish uchun tinglashni istayman."],
+["✨","Meni ko'rgining kelganida","Men ham bir kun kelib suhbatlarimizni yuzma-yuz davom ettirish nasib etishini umid qilaman. Hozircha oramizda masofa bor, lekin bu bugungi samimiy suhbatlarimizning qadrini kamaytirmaydi.\\n\\nO'sha kun kelguncha o'qishingda omad, qalbingga xotirjamlik tilayman. O'zingni asra, Shaxlo."]
+];
+const cards=document.getElementById('cards'), overlay=document.getElementById('overlay');
+letters.forEach(([emoji,title],i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<span class="emoji">${emoji}</span><strong>${title}</strong><span class="hint">Maktubni ochish →</span>`;b.addEventListener('click',()=>{document.getElementById('letterTitle').textContent=title;document.getElementById('letterText').innerHTML='<p>'+letters[i][2].replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';overlay.classList.add('show')});cards.appendChild(b)});
+document.getElementById('close').onclick=()=>overlay.classList.remove('show');
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('show')});
+</script>
+</body>
+</html>
